@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Analysis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>Student Performance Analysis</h1>
+        <p>Advanced & Slow Learner Tracking System</p>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h2>Welcome to Student Analytics</h2>
+            <p>Track academic performance, analyse results and identify learning levels.</p>
+        </section>
+
+        <section class="stats">
+            <div class="card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Advanced Learners</h3>
+                <p id="advancedStudents">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Average Learners</h3>
+                <p id="averageStudents">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Slow Learners</h3>
+                <p id="slowStudents">0</p>
+            </div>
+        </section>
+<div class="analysis-layout">
+        <section class="student-form">
+            <h2>Add Student Record</h2>
+
+            <input type="text" id="studentName" placeholder="Student Name">
+            <input type="text" id="studentId" placeholder="Student ID">
+            <input type="number" id="studentMarks" placeholder="Marks Obtained">
+            <input type="number" id="totalMarks" placeholder="Total Marks">
+
+            <button onclick="addStudent()">Add Student</button>
+        </section>
+
+<section class="result-message" id="resultMessage">
+    <div class="result-emoji" id="resultEmoji">🌸</div>
+    <div class="result-content">
+        <h2 id="resultTitle">Your student report will appear here!</h2>
+        <p id="resultText">Add a student to discover their learning journey.</p>
+        <blockquote id="resultQuote">"Every student learns at their own pace."</blockquote>
+    </div>
+</section>
+
+        <section class="records">
+            <h2>Student Performance Records</h2>
+
+<div class="excel-controls">
+    <button onclick="exportToExcel()">📥 Export to Excel</button>
+
+    <button onclick="document.getElementById('excelFile').click()">
+        📤 Import Excel Data
+    </button>
+
+    <input
+        type="file"
+        id="excelFile"
+        accept=".csv,.xlsx"
+        hidden
+        onchange="importExcel(event)"
+    >
+</div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>ID</th>
+                        <th>Percentage</th>
+                        <th>Category</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTable">
+                </tbody>
+            </table>
+        </section>
+</div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
